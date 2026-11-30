@@ -36,8 +36,9 @@ export function parseImmoozIndex(html: string): ParsedListing[] {
     if (!url || !u || seen.has(u.id)) continue;
     seen.add(u.id);
     const body = card.split("</a>")[0];
-    const amount = strip(body.match(/<span class="text-xs font-bold[^"]*">([\s\S]*?)<\/span>/)?.[1] ?? "");
-    const currency = strip(body.match(/<span class="text-xs text-neutral-500">([\s\S]*?)<\/span>/)?.[1] ?? "");
+    // Nov 2026: "font-bold" → "font-medium", and the currency span now holds Livewire comments.
+    const amount = strip(body.match(/<span class="text-xs font-(?:bold|semibold|medium)[^"]*">([\d\s  .,]+)<\/span>/)?.[1] ?? "");
+    const currency = body.match(/<span class="text-xs text-neutral-500">\s*([A-Z]{3})(?![A-Z])/)?.[1] ?? "";
     const t = strip(body.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1] ?? "") || null;
     const n = Number(amount.replace(/\D/g, ""));
     let propertyType = immoType(u.typeSlug.replace(/-a-(vendre|louer)$/, ""), t ?? "");

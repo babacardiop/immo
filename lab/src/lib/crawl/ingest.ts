@@ -4,9 +4,21 @@ import { prismaLab } from "@/lib/db";
 import type { Connector, ParsedDetail, ParsedListing } from "@/lib/connectors/types";
 import { CrawlBlockedError, PoliteFetcher } from "@/lib/crawl/polite-fetcher";
 
+/**
+ * Price at 4 significant digits for change detection: some sites recompute their XOF figure from another
+ * currency at every page view (Arkadia: 249 999 854 → 250 000 040), which is not a price change.
+ */
+export function roughPrice(p: bigint | null | undefined): string {
+  if (p == null) return "";
+  const n = Number(p);
+  if (n < 10_000) return String(n);
+  const scale = 10 ** (Math.floor(Math.log10(n)) - 3);
+  return String(Math.round(n / scale) * scale);
+}
+
 /** Hash of the index-page fields that matter for change detection. */
 export function contentHash(l: ParsedListing) {
-  const key = [l.title, l.transaction, l.propertyType, l.priceXof?.toString(), l.surfaceM2, l.bedrooms, l.locationRaw]
+  const key = [l.title, l.transaction, l.propertyType, roughPrice(l.priceXof), l.surfaceM2, l.bedrooms, l.locationRaw]
     .map((v) => v ?? "")
     .join("|");
   return createHash("sha256").update(key).digest("hex");

@@ -29,6 +29,12 @@ describe("immooz", () => {
     expect(r[0]).toMatchObject({ externalId: "1473", transaction: "RENT", propertyType: "appartement-meuble", priceXof: 700_000n, city: "Dakar", locationRaw: "Mamelles, Dakar" });
     expect(r[1]).toMatchObject({ externalId: "1453", transaction: "SALE", propertyType: "terrain", priceXof: 16_399_998n, city: null, locationRaw: null });
   });
+  it("reads the Nov 2026 card markup (font-medium, comments inside the currency span)", () => {
+    const html = `<a href="https://immooz.com/sn/acheter/villa-a-vendre/dakar/almadies/villa-almadies-1700/" class="group block"><div class="px-1 py-4">
+      <!--[if BLOCK]><![endif]--> <span class="text-xs font-medium text-neutral-900">600 000 000</span> <span class="text-xs text-neutral-500">XOF<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></span>
+      <h3 class="text-sm">Villa Almadies</h3></div></a>`;
+    expect(parseImmoozIndex(html)[0]).toMatchObject({ externalId: "1700", priceXof: 600_000_000n, priceRaw: "600 000 000 XOF" });
+  });
   it("parses ad page JSON-LD + seller phone", () => {
     expect(parseImmoozDetail(detail)).toEqual({
       description: "Bel F4", rooms: 2, bedrooms: null, bathrooms: null, surfaceM2: 150, photoCount: 2,
