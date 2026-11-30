@@ -89,14 +89,14 @@ export default function AgencePage() {
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
             href="/contact"
-            className="inline-flex rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)]"
+            className="inline-flex rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-medium text-[var(--on-brand)]"
           >
             Nous écrire
           </Link>
           <WhatsAppCta text="Bonjour EverGreen, j’aimerais en savoir plus sur l’agence." />
           <Link
             href="/guides"
-            className="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-steel)]/40 bg-[var(--color-surface)] px-5 py-2.5 text-sm font-medium"
+            className="inline-flex rounded-[var(--radius-md)] border border-[var(--color-steel)]/40 bg-[var(--color-surface)] px-5 py-2.5 text-sm font-medium"
           >
             Guides
           </Link>

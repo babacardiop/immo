@@ -127,13 +127,13 @@ export default async function QuartierLandingPage({ params }: Props) {
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link
                   href={quartierCatalogueHref(landing, "acheter")}
-                  className="inline-flex rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-4 py-2 text-sm font-medium text-[var(--color-bg)]"
+                  className="inline-flex rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-4 py-2 text-sm font-medium text-[var(--on-brand)]"
                 >
                   Acheter
                 </Link>
                 <Link
                   href={quartierCatalogueHref(landing, "louer")}
-                  className="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-ink)]/20 bg-[var(--color-surface)] px-4 py-2 text-sm font-medium"
+                  className="inline-flex rounded-[var(--radius-md)] border border-[var(--color-ink)]/20 bg-[var(--color-surface)] px-4 py-2 text-sm font-medium"
                 >
                   Louer
                 </Link>

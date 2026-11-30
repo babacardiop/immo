@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { DM_Sans, Geist_Mono, Syne } from "next/font/google";
+import { Geist_Mono, Schibsted_Grotesk, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StickyWa } from "@/components/sticky-wa";
@@ -9,10 +9,10 @@ import { ThemeScript } from "@/components/theme-script";
 import { siteUrl } from "@/lib/seo/site";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const textFont = Source_Sans_3({
+  variable: "--font-eg-text",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
 });
 
 const geistMono = Geist_Mono({
@@ -20,10 +20,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const brandDisplay = Syne({
-  variable: "--font-brand-serif",
+const displayFont = Schibsted_Grotesk({
+  variable: "--font-eg-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -58,7 +58,7 @@ export default function RootLayout({
       lang="fr"
       data-theme="light"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${geistMono.variable} ${brandDisplay.variable} h-full antialiased`}
+      className={`${textFont.variable} ${geistMono.variable} ${displayFont.variable} h-full antialiased`}
     >
       <head>
         <ThemeScript />

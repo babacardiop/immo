@@ -92,7 +92,7 @@ export async function PublicFiche({
       <div className="mt-2 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
         <div className="relative">
           <ListingGallery images={images} title={listing.title} />
-          <span className="absolute left-4 top-4 z-10 rounded-[var(--radius-pill)] bg-[var(--color-olive)] px-3 py-1 text-xs font-medium text-white shadow-sm">
+          <span className="absolute left-4 top-4 z-10 rounded-[var(--radius-md)] bg-[var(--color-olive)] px-3 py-1 text-xs font-medium text-white shadow-sm">
             {statusBadge}
           </span>
         </div>
@@ -197,7 +197,7 @@ export async function PublicFiche({
                     {listing.amenities.map((id) => (
                       <li
                         key={id}
-                        className="rounded-[var(--radius-pill)] bg-[var(--color-bg)] px-3 py-1 text-xs font-medium text-[var(--color-ink)]"
+                        className="rounded-[var(--radius-md)] bg-[var(--color-bg)] px-3 py-1 text-xs font-medium text-[var(--color-ink)]"
                       >
                         {amenityLabel(id)}
                       </li>
@@ -247,12 +247,12 @@ export async function PublicFiche({
         </aside>
       </div>
 
-      {/* Sticky Contacter / WhatsApp bar — DS-16 */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-[var(--color-ink)] px-4 py-3 sm:px-6">
+      {/* ContactBar (design system): sticky, surface, WhatsApp is the main action */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--surface)] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-raised)] sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
           <a
             href="#demande"
-            className="inline-flex flex-1 items-center justify-center rounded-[var(--radius-pill)] bg-white px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] min-w-[140px]"
+            className="inline-flex flex-1 items-center justify-center rounded-[var(--radius-md)] border border-[var(--line-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-sunken)] min-w-[140px]"
           >
             Contacter
           </a>

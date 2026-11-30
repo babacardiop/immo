@@ -15,7 +15,7 @@ export function HomeDiscover() {
             className="object-cover object-center"
             sizes="(max-width:1024px) 100vw, 50vw"
           />
-          <span className="absolute bottom-4 left-4 rounded-[var(--radius-pill)] bg-white/95 px-3 py-1 text-xs font-medium text-[#0f0f09]">
+          <span className="absolute bottom-4 left-4 rounded-[var(--radius-md)] bg-white/95 px-3 py-1 text-xs font-medium text-[#10201a]">
             Ouakam · Dakar
           </span>
         </div>
@@ -29,7 +29,7 @@ export function HomeDiscover() {
           </p>
           <Link
             href="/acheter?view=map"
-            className="mt-8 inline-flex rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)]"
+            className="mt-8 inline-flex rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-medium text-[var(--on-brand)]"
           >
             Ouvrir la carte →
           </Link>

@@ -69,7 +69,7 @@ export function MandatePdfUpload({
                   href={`/api/espace/mandate-docs/${doc.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-steel)]/50 bg-white px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-olive)]"
+                  className="inline-flex rounded-[var(--radius-md)] border border-[var(--color-steel)]/50 bg-white px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-olive)]"
                 >
                   Voir
                 </a>

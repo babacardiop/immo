@@ -63,7 +63,7 @@ export function ThemeToggle() {
                 aria-checked={active}
                 className={`flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm transition ${
                   active
-                    ? "bg-[var(--color-ink)] font-medium text-[var(--color-bg)]"
+                    ? "bg-[var(--brand)] hover:bg-[var(--brand-hover)] font-medium text-[var(--on-brand)]"
                     : "text-[var(--color-ink)] hover:bg-[var(--color-bg)]"
                 }`}
                 onClick={() => {

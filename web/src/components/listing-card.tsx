@@ -36,7 +36,7 @@ export function ListingCard({ listing }: { listing: PublicListItem }) {
               Sans photo
             </div>
           )}
-          <span className="absolute left-3 top-3 rounded-[var(--radius-pill)] bg-[var(--color-olive)] px-3 py-1 text-xs font-medium text-white shadow-sm">
+          <span className="absolute left-3 top-3 rounded-[var(--radius-md)] bg-[var(--color-olive)] px-3 py-1 text-xs font-medium text-white shadow-sm">
             {badge}
           </span>
         </div>

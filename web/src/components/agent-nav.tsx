@@ -30,7 +30,7 @@ export function AgentNav({
   const showLieux = role ? isModeratorOrAbove(role) : false;
 
   return (
-    <aside className="flex w-full shrink-0 flex-col bg-[var(--color-ink)] text-white lg:w-60 lg:min-h-full">
+    <aside className="flex w-full shrink-0 flex-col bg-[#10201a] text-white lg:w-60 lg:min-h-full">
       <div className="border-b border-white/10 px-5 py-5">
         <Link href="/espace/agent" className="block">
           <p className="font-[family-name:var(--font-brand-serif)] text-lg font-bold tracking-tight">

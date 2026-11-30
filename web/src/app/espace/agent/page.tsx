@@ -136,25 +136,25 @@ export default async function AgentHomePage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/espace/agent/visites"
-          className="inline-flex rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-medium text-white"
+          className="inline-flex rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-medium text-[var(--on-brand)]"
         >
           Logger / clôturer une visite
         </Link>
         <Link
           href="/espace/agent/annonces/nouveau"
-          className="inline-flex rounded-[var(--radius-pill)] bg-[var(--color-sage)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)]"
+          className="inline-flex rounded-[var(--radius-md)] bg-[var(--color-sage)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)]"
         >
           Nouvelle annonce
         </Link>
         <Link
           href="/espace/agent/annonces"
-          className="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-steel)]/40 bg-[var(--color-surface)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)]"
+          className="inline-flex rounded-[var(--radius-md)] border border-[var(--color-steel)]/40 bg-[var(--color-surface)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)]"
         >
           Voir mes annonces
         </Link>
         <Link
           href="/espace/agent/leads"
-          className="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-steel)]/40 bg-[var(--color-surface)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)]"
+          className="inline-flex rounded-[var(--radius-md)] border border-[var(--color-steel)]/40 bg-[var(--color-surface)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)]"
         >
           Mes leads
         </Link>

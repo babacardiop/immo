@@ -1,14 +1,14 @@
 import type { PaperType } from "@prisma/client";
 import { paperLabel } from "@/lib/listings/paper";
 
-/** DS-15 pastilles papier */
+/** PaperBadge (design system): one colour per land title, text on-paper. */
 const STYLES: Record<PaperType, string> = {
-  TF: "bg-[var(--color-olive)] text-[#F5F2E8]",
-  BAIL_EMPHYTEOTIQUE: "bg-[var(--color-steel)] text-[var(--color-ink)]",
-  BAIL_ORDINAIRE: "bg-[var(--color-steel)] text-[var(--color-ink)]",
-  DELIBERATION: "bg-[var(--color-bronze)] text-[#F5F2E8]",
+  TF: "bg-[var(--paper-tf)] text-[var(--on-paper)]",
+  BAIL_EMPHYTEOTIQUE: "bg-[var(--paper-bail)] text-[var(--on-paper)]",
+  BAIL_ORDINAIRE: "bg-[var(--paper-bail)] text-[var(--on-paper)]",
+  DELIBERATION: "bg-[var(--paper-delib)] text-[var(--on-paper)]",
   OTHER:
-    "border border-[var(--color-steel)] bg-transparent text-[var(--color-ink)]",
+    "border border-[var(--line-strong)] bg-[var(--surface-sunken)] text-[var(--ink)]",
 };
 
 export function PaperBadge({
@@ -18,7 +18,7 @@ export function PaperBadge({
 }) {
   if (!type) {
     return (
-      <span className="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-steel)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
+      <span className="inline-flex rounded-[var(--radius-sm)] border border-[var(--line-strong)] px-2 py-0.5 text-[13px] font-semibold text-[var(--ink-muted)]">
         Papier manquant
       </span>
     );
@@ -26,7 +26,7 @@ export function PaperBadge({
 
   return (
     <span
-      className={`inline-flex rounded-[var(--radius-pill)] px-2.5 py-0.5 text-xs font-medium ${STYLES[type]}`}
+      className={`inline-flex rounded-[var(--radius-sm)] px-2 py-0.5 text-[13px] font-semibold ${STYLES[type]}`}
     >
       {paperLabel(type)}
     </span>

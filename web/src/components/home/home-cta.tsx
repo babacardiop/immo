@@ -24,7 +24,7 @@ export function HomeCta() {
         </p>
         <Link
           href="/acheter"
-          className="mt-8 inline-flex rounded-[var(--radius-pill)] bg-white px-6 py-3 text-sm font-semibold text-[var(--color-ink)]"
+          className="mt-8 inline-flex rounded-[var(--radius-md)] bg-white px-6 py-3 text-sm font-semibold text-[var(--color-ink)]"
         >
           Commencer →
         </Link>

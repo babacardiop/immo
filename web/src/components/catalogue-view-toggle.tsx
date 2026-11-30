@@ -23,11 +23,11 @@ export function CatalogueViewToggle({
   };
 
   const base =
-    "inline-flex flex-1 items-center justify-center rounded-[var(--radius-pill)] px-4 py-2 text-sm font-medium transition sm:flex-none";
+    "inline-flex flex-1 items-center justify-center rounded-[var(--radius-md)] px-4 py-2 text-sm font-medium transition sm:flex-none";
 
   return (
     <div
-      className="inline-flex w-full gap-1 rounded-[var(--radius-pill)] border border-[var(--color-steel)]/30 bg-[var(--color-surface)] p-1 sm:w-auto"
+      className="inline-flex w-full gap-1 rounded-[var(--radius-md)] border border-[var(--color-steel)]/30 bg-[var(--color-surface)] p-1 sm:w-auto"
       role="group"
       aria-label="Vue catalogue"
     >
@@ -35,7 +35,7 @@ export function CatalogueViewToggle({
         href={hrefFor("list")}
         className={`${base} ${
           active === "list"
-            ? "bg-[#0f0f09] text-white"
+            ? "bg-[var(--brand)] text-[var(--on-brand)]"
             : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
         }`}
         aria-current={active === "list" ? "page" : undefined}
@@ -46,7 +46,7 @@ export function CatalogueViewToggle({
         href={hrefFor("map")}
         className={`${base} ${
           active === "map"
-            ? "bg-[#0f0f09] text-white"
+            ? "bg-[var(--brand)] text-[var(--on-brand)]"
             : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
         }`}
         aria-current={active === "map" ? "page" : undefined}

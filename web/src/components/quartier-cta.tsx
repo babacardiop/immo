@@ -20,7 +20,7 @@ export function QuartierCta({
     <div className="mt-8 flex flex-wrap gap-3">
       <Link
         href={href}
-        className="inline-flex rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)]"
+        className="inline-flex rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-medium text-[var(--on-brand)]"
         data-testid="quartier-catalogue-cta"
       >
         {label}

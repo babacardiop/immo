@@ -22,7 +22,7 @@ export async function HomePremier() {
           </div>
           <Link
             href="/acheter"
-            className="inline-flex rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)]"
+            className="inline-flex rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-medium text-[var(--on-brand)]"
           >
             Voir tous les biens →
           </Link>
@@ -45,7 +45,7 @@ export async function HomePremier() {
             </p>
             <Link
               href="/contact"
-              className="mt-6 inline-flex rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)]"
+              className="mt-6 inline-flex rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-medium text-[var(--on-brand)]"
             >
               Décrire ma recherche
             </Link>

@@ -44,7 +44,7 @@ export function SimResultPanel({
         {secondaryHref && secondaryLabel ? (
           <a
             href={secondaryHref}
-            className="inline-flex items-center justify-center rounded-[var(--radius-pill)] border border-[var(--color-steel)]/40 bg-[var(--color-bg)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)]"
+            className="inline-flex items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-steel)]/40 bg-[var(--color-bg)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)]"
           >
             {secondaryLabel}
           </a>

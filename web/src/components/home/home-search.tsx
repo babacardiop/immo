@@ -27,7 +27,7 @@ export function HomeSearch() {
             onClick={() => setMode(m)}
             className={`rounded-[var(--radius-pill)] px-5 py-2 text-sm font-semibold transition ${
               mode === m
-                ? "bg-[var(--color-ink)] text-[var(--color-bg)]"
+                ? "bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-[var(--on-brand)]"
                 : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
             }`}
           >
@@ -69,7 +69,7 @@ export function HomeSearch() {
         </label>
         <button
           type="submit"
-          className="rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-6 py-3.5 text-sm font-semibold text-[var(--color-bg)] hover:opacity-90"
+          className="rounded-[var(--radius-pill)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-6 py-3.5 text-sm font-semibold text-[var(--on-brand)] hover:opacity-90"
         >
           Rechercher
         </button>

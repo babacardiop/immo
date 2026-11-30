@@ -14,7 +14,7 @@ export default async function ProprioHomePage() {
       </p>
       <Link
         href="/espace/proprio/candidatures"
-        className="mt-6 inline-flex rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-medium text-white"
+        className="mt-6 inline-flex rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-medium text-[var(--on-brand)]"
       >
         Voir les candidatures
       </Link>

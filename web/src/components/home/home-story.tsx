@@ -41,7 +41,7 @@ export function HomeStory() {
             </ul>
             <Link
               href="/agence"
-              className="mt-6 inline-flex self-start rounded-[var(--radius-pill)] border border-[var(--color-steel)]/50 bg-[var(--color-surface)] px-5 py-2 text-sm font-medium"
+              className="mt-6 inline-flex self-start rounded-[var(--radius-md)] border border-[var(--color-steel)]/50 bg-[var(--color-surface)] px-5 py-2 text-sm font-medium"
             >
               Notre méthode
             </Link>
@@ -62,7 +62,7 @@ export function HomeStory() {
             </p>
             <Link
               href="/acheter"
-              className="mt-4 inline-flex items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)]"
+              className="mt-4 inline-flex items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-5 py-2.5 text-sm font-medium text-[var(--on-brand)]"
             >
               Voir les biens à vendre →
             </Link>

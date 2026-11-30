@@ -1,91 +1,176 @@
+/* EverGreen — generated from the design system's tokens.json
+   (https://claude.ai/artifact/Vx21FF3naDs6vrBM71TrWk) by scripts/design/gen-globals-css.py.
+   Edit the tokens there, then regenerate. Do not hand-edit values here. */
 @import "tailwindcss";
 
-/* Light (white) — default */
 :root,
 [data-theme="light"] {
-  --color-bg: #f2f2f2;
-  --color-ink: #0f0f09;
-  --color-sage: #c4ceb8;
-  --color-muted: #585e5f;
-  --color-olive: #453f22;
-  --color-steel: #9ea9b2;
-  --color-bronze: #8d7658;
-  --color-leaf: #2f7a3e;
-  --color-leaf-bright: #5fad4a;
-  --color-surface: #ffffff;
-  --color-danger: #b42318;
-  --color-success: #3f6212;
-  --radius-pill: 9999px;
-  --radius-card: 24px;
-  --radius-sheet: 40px;
-
-  --background: var(--color-bg);
-  --foreground: var(--color-ink);
+  --bg: #f6f8f6;
+  --surface: #ffffff;
+  --surface-sunken: #eef2ef;
+  --line: #dce3de;
+  --line-strong: #7d8f86;
+  --ink: #10201a;
+  --ink-muted: #4b5c54;
+  --brand: #1f5e3b;
+  --brand-hover: #174b2f;
+  --on-brand: #ffffff;
+  --brand-soft: #e3efe7;
+  --on-brand-soft: #1a5233;
+  --paper-tf: #1f5e3b;
+  --paper-bail: #2b5a82;
+  --paper-delib: #a8401f;
+  --on-paper: #ffffff;
+  --danger: #b42318;
+  --warning: #8a5a00;
+  --whatsapp: #25d366;
+  --on-whatsapp: #06240f;
+  --focus-ring: var(--brand);
+  --scrim: rgba(8,20,14,0.55);
+  --shadow-raised: 0 1px 2px rgba(16,32,26,0.06), 0 8px 24px rgba(16,32,26,0.08);
 }
 
 [data-theme="dark"] {
-  --color-bg: #0f0f09;
-  --color-ink: #f2f2f2;
-  --color-sage: #c4ceb8;
-  --color-muted: #9ea9b2;
-  --color-olive: #c4ceb8;
-  --color-steel: #585e5f;
-  --color-bronze: #b89a78;
-  --color-leaf: #5fad4a;
-  --color-leaf-bright: #8fd67a;
-  --color-surface: #1a1a14;
-  --color-danger: #f97066;
-  --color-success: #86cb3c;
-  --radius-pill: 9999px;
-  --radius-card: 24px;
-  --radius-sheet: 40px;
-
-  --background: var(--color-bg);
-  --foreground: var(--color-ink);
+  --bg: #0e1512;
+  --surface: #16201b;
+  --surface-sunken: #1c2822;
+  --line: #2a3832;
+  --line-strong: #6b7f75;
+  --ink: #e8efea;
+  --ink-muted: #a3b3aa;
+  --brand: #6fc08f;
+  --brand-hover: #8bd0a5;
+  --on-brand: #0b1a12;
+  --brand-soft: #1d3327;
+  --on-brand-soft: #a9ddbb;
+  --paper-tf: #6fc08f;
+  --paper-bail: #8db8de;
+  --paper-delib: #f08a6c;
+  --on-paper: #0b1a12;
+  --danger: #ff8a80;
+  --warning: #f0b54a;
+  --whatsapp: #25d366;
+  --on-whatsapp: #06240f;
+  --focus-ring: var(--brand);
+  --scrim: rgba(0,0,0,0.6);
+  --shadow-raised: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
 }
 
 [data-theme="green"] {
-  --color-bg: #1b3a2a;
-  --color-ink: #f5f7f2;
-  --color-sage: #a8c49a;
-  --color-muted: #c4ceb8;
-  --color-olive: #d4e0c8;
-  --color-steel: #6b8f78;
-  --color-bronze: #c4a574;
-  --color-leaf: #3d8b4f;
-  --color-leaf-bright: #7bc96a;
-  --color-surface: #244a36;
-  --color-danger: #f97066;
-  --color-success: #86cb3c;
-  --radius-pill: 9999px;
-  --radius-card: 24px;
-  --radius-sheet: 40px;
+  --bg: #0f2a1e;
+  --surface: #163627;
+  --surface-sunken: #1c3f2e;
+  --line: #2c5240;
+  --line-strong: #6f9a83;
+  --ink: #f2f6f1;
+  --ink-muted: #b9cdbf;
+  --brand: #8fd3a6;
+  --brand-hover: #a9e0bb;
+  --on-brand: #0b1a12;
+  --brand-soft: #24503a;
+  --on-brand-soft: #d3eedc;
+  --paper-tf: #8fd3a6;
+  --paper-bail: #a9cbea;
+  --paper-delib: #f4a285;
+  --on-paper: #0b1a12;
+  --danger: #ff9c94;
+  --warning: #f3c066;
+  --whatsapp: #25d366;
+  --on-whatsapp: #06240f;
+  --focus-ring: var(--brand);
+  --scrim: rgba(0,0,0,0.55);
+  --shadow-raised: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.3);
+}
 
-  --background: var(--color-bg);
-  --foreground: var(--color-ink);
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  /* Legacy names, aliased to the design system. */
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-muted: var(--ink-muted);
+  --color-steel: var(--line-strong);
+  --color-border: var(--line);
+  --color-sage: var(--brand-soft);
+  --color-olive: var(--brand);
+  --color-bronze: var(--paper-delib);
+  --color-leaf: var(--brand);
+  --color-leaf-bright: var(--brand-hover);
+  --color-danger: var(--danger);
+  --color-success: var(--brand);
+  --font-display: var(--font-eg-display);
+  --font-text: var(--font-eg-text);
+  --font-brand-serif: var(--font-eg-display);
+  --font-dm-sans: var(--font-eg-text);
+  --radius-card: var(--radius-lg);
+  --radius-sheet: var(--radius-lg);
+  --background: var(--bg);
+  --foreground: var(--ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
   --color-bg: var(--color-bg);
   --color-ink: var(--color-ink);
-  --color-sage: var(--color-sage);
+  --color-surface: var(--color-surface);
   --color-muted: var(--color-muted);
-  --color-olive: var(--color-olive);
   --color-steel: var(--color-steel);
+  --color-border: var(--color-border);
+  --color-sage: var(--color-sage);
+  --color-olive: var(--color-olive);
   --color-bronze: var(--color-bronze);
   --color-leaf: var(--color-leaf);
   --color-leaf-bright: var(--color-leaf-bright);
-  --color-surface: var(--color-surface);
-  --font-sans: var(--font-dm-sans);
+  --color-danger: var(--color-danger);
+  --color-success: var(--color-success);
+  --color-eg-bg: var(--bg);
+  --color-eg-surface: var(--surface);
+  --color-eg-surface-sunken: var(--surface-sunken);
+  --color-eg-line: var(--line);
+  --color-eg-line-strong: var(--line-strong);
+  --color-eg-ink: var(--ink);
+  --color-eg-ink-muted: var(--ink-muted);
+  --color-eg-brand: var(--brand);
+  --color-eg-brand-hover: var(--brand-hover);
+  --color-eg-on-brand: var(--on-brand);
+  --color-eg-brand-soft: var(--brand-soft);
+  --color-eg-on-brand-soft: var(--on-brand-soft);
+  --color-eg-paper-tf: var(--paper-tf);
+  --color-eg-paper-bail: var(--paper-bail);
+  --color-eg-paper-delib: var(--paper-delib);
+  --color-eg-on-paper: var(--on-paper);
+  --color-eg-danger: var(--danger);
+  --color-eg-warning: var(--warning);
+  --color-eg-whatsapp: var(--whatsapp);
+  --color-eg-on-whatsapp: var(--on-whatsapp);
+  --color-eg-focus-ring: var(--focus-ring);
+  --color-eg-scrim: var(--scrim);
+  --font-sans: var(--font-eg-text);
+  --font-display: var(--font-eg-display);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-brand-serif);
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-ink);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-eg-text), system-ui, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

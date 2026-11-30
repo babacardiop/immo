@@ -53,7 +53,7 @@ export function CataloguePagination({
   const window = pageWindow(page, totalPages);
 
   const pill =
-    "inline-flex min-w-10 items-center justify-center rounded-[var(--radius-pill)] px-3 py-2 text-sm font-medium transition";
+    "inline-flex min-w-10 items-center justify-center rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium transition";
 
   return (
     <nav
@@ -91,7 +91,7 @@ export function CataloguePagination({
             href={pageHref(channel, filters, item)}
             className={`${pill} ${
               item === page
-                ? "bg-[var(--color-ink)] text-white"
+                ? "bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-[var(--on-brand)]"
                 : "border border-[var(--color-steel)]/40 bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-leaf)]"
             }`}
             aria-current={item === page ? "page" : undefined}

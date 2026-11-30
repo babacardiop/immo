@@ -32,7 +32,7 @@ export default async function AnnoncesListPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Annonces</h1>
         <Link
           href="/espace/agent/annonces/nouveau"
-          className="rounded-md bg-[var(--color-ink)] px-4 py-2 text-sm font-medium text-[var(--color-bg)]"
+          className="rounded-md bg-[var(--brand)] hover:bg-[var(--brand-hover)] px-4 py-2 text-sm font-medium text-[var(--on-brand)]"
         >
           Nouveau
         </Link>

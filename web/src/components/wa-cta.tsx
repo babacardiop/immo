@@ -2,9 +2,9 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 const TONES = {
   /** Secondary CTA next to a primary button. */
-  soft: "bg-[var(--color-sage)] text-[var(--color-ink)]",
+  soft: "bg-[var(--brand-soft)] text-[var(--on-brand-soft)]",
   /** Main contact action (sticky bars): solid, white text. */
-  solid: "bg-[var(--color-leaf)] text-white",
+  solid: "bg-[var(--whatsapp)] text-[var(--on-whatsapp)]",
 } as const;
 
 export function WhatsAppCta({
@@ -34,7 +34,7 @@ export function WhatsAppCta({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 rounded-[var(--radius-pill)] px-5 py-2.5 text-sm font-semibold hover:opacity-90 ${TONES[tone]} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-[var(--radius-md)] px-5 py-2.5 text-sm font-semibold hover:opacity-90 ${TONES[tone]} ${className}`}
     >
       <WhatsAppIcon className="h-4 w-4" />
       {label}

@@ -243,7 +243,7 @@ export function ProspectPicker({
         <button
           type="button"
           onClick={startCreate}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-ink)] text-lg leading-none text-white hover:opacity-90"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-lg leading-none text-[var(--on-brand)] hover:opacity-90"
           aria-label="Nouveau prospect"
           title="Nouveau prospect"
         >
