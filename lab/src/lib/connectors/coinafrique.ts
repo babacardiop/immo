@@ -141,4 +141,6 @@ export const coinAfrique: Connector = {
   pageUrl: (page) => (page <= 1 ? `${BASE}/categorie/immobilier` : `${BASE}/categorie/immobilier?page=${page}`),
   parseIndex: parseCoinIndex,
   parseDetail: parseCoinDetail,
+  // The site slows down then times out (HTTP 500 after 30 s) after a few hundred requests at 5 s spacing.
+  minDelayMs: 15_000,
 };
