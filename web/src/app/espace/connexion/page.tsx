@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { auth } from "@/lib/auth";
 import { LoginForm } from "@/components/login-form";
 import { BrandLogo } from "@/components/brand-logo";
+import { PHOTOS } from "@/lib/content/photos";
 
 export default function ConnexionPage() {
   return (
@@ -32,7 +33,7 @@ async function ConnexionContent() {
   return (
     <div className="relative flex min-h-[70vh] flex-1 items-center justify-center px-4 py-16">
       <Image
-        src="/images/hero-photo.jpg"
+        src={PHOTOS.mermozRueVillas.src}
         alt=""
         fill
         className="object-cover object-center"

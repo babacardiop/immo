@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "L’agence EverGreen",
     description:
-      "Process clair, papiers nommés, catalogue curated au Sénégal.",
+      "Process clair, papiers nommés, biens sélectionnés au Sénégal.",
     url: absoluteUrl("/agence"),
     locale: "fr_SN",
     images: [{ url: absoluteUrl("/api/og?title=L%27agence%20EverGreen") }],

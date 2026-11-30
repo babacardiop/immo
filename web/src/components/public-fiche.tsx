@@ -260,7 +260,8 @@ export async function PublicFiche({
             text={waText}
             phoneE164={listing.waPhone}
             label="WhatsApp"
-            className="flex-1 justify-center bg-[var(--color-leaf)] text-white min-w-[140px] hover:opacity-90"
+            tone="solid"
+            className="flex-1 justify-center min-w-[140px]"
           />
         </div>
       </div>

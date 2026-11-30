@@ -52,6 +52,9 @@ export function SiteFooter() {
             >
               Confidentialité
             </Link>
+            <Link href="/credits-photos" className="hover:text-[var(--color-ink)]">
+              Crédits photos
+            </Link>
           </p>
         </div>
       </div>

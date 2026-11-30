@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PHOTOS } from "@/lib/content/photos";
 import Link from "next/link";
 
 /** DS-13 CTA banner — full-bleed photo + white Commencer pill */
@@ -6,7 +7,7 @@ export function HomeCta() {
   return (
     <section className="relative overflow-hidden px-6 py-24">
       <Image
-        src="/images/fiche-hero.jpg"
+        src={PHOTOS.dakarCornicheAerien.src}
         alt=""
         fill
         className="object-cover object-center"

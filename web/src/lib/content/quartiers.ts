@@ -21,8 +21,8 @@ const QUARTIERS: QuartierLanding[] = [
     catalogueQuartier: "Mermoz",
     title: "Immobilier à Mermoz — Dakar",
     description:
-      "Appartements et biens curated à Mermoz : catalogue EverGreen avec type de droit affiché.",
-    promise: "Catalogue curated Mermoz — papiers nommés, contact direct.",
+      "Appartements et maisons sélectionnés à Mermoz : catalogue EverGreen avec type de droit affiché.",
+    promise: "Sélection Mermoz — papiers nommés, contact direct.",
     why: [
       "Quartier résidentiel recherché, bon équilibre standing / accessibilité.",
       "Demande locative et vente actives — stock qui tourne.",
@@ -65,7 +65,7 @@ const QUARTIERS: QuartierLanding[] = [
     catalogueQuartier: "Ngor",
     title: "Immobilier à Ngor — Dakar",
     description:
-      "Villa ou appartement à Ngor : annonces curated EverGreen avec contact WhatsApp.",
+      "Villa ou appartement à Ngor : annonces sélectionnées par EverGreen avec contact WhatsApp.",
     promise: "Ngor côté mer — sélection courte, diligence claire.",
     why: [
       "Cadre village / corniche recherché pour résidence et location saisonnière.",
@@ -128,7 +128,7 @@ const QUARTIERS: QuartierLanding[] = [
     catalogueQuartier: "Plateau",
     title: "Immobilier au Plateau — Dakar",
     description:
-      "Bureaux et logements au Plateau : annonces curated, contact agent EverGreen.",
+      "Bureaux et logements au Plateau : annonces sélectionnées, contact agent EverGreen.",
     promise: "Cœur administratif — bureaux et pieds-à-terre.",
     why: [
       "Zone business historique de Dakar.",

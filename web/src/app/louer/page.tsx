@@ -7,7 +7,7 @@ import { parseCatalogueSearchParams } from "@/lib/listings/parse-filters";
 export const metadata: Metadata = {
   title: "À louer | EverGreen",
   description:
-    "Locations curated au Sénégal — appartements et maisons sélectionnés par l’agence.",
+    "Locations sélectionnées au Sénégal — appartements et maisons sélectionnés par l’agence.",
 };
 
 const TITLE = "À louer";

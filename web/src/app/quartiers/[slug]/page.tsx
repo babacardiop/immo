@@ -9,6 +9,7 @@ import {
   listQuartierLandings,
   quartierCatalogueHref,
 } from "@/lib/content/quartiers";
+import { PHOTOS, type PhotoKey } from "@/lib/content/photos";
 import { absoluteUrl } from "@/lib/seo/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -72,7 +73,7 @@ export default async function QuartierLandingPage({ params }: Props) {
 
       <div className="relative min-h-[280px] overflow-hidden sm:min-h-[340px]">
         <Image
-          src="/images/discover-photo.jpg"
+          src={quartierPhoto(landing.slug).src}
           alt=""
           fill
           className="object-cover object-center"
@@ -159,4 +160,17 @@ export default async function QuartierLandingPage({ params }: Props) {
       </div>
     </main>
   );
+}
+
+const QUARTIER_PHOTO: Record<string, PhotoKey> = {
+  mermoz: "baieMermoz",
+  almadies: "pointeAlmadies",
+  ngor: "plageNgor",
+  "sacre-coeur": "dakarSacreCoeurAerien",
+  "point-e": "dakarPointEAerien",
+  plateau: "dakarCentreAerien",
+};
+
+function quartierPhoto(slug: string) {
+  return PHOTOS[QUARTIER_PHOTO[slug] ?? "mamellesQuartier"];
 }

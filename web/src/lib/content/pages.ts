@@ -19,7 +19,7 @@ const AGENCE: ContentPage = {
   blocks: [
     {
       type: "p",
-      text: "EverGreen accompagne acheteurs, locataires et propriétaires avec un catalogue curated et une lecture sérieuse des titres. Pas de stock fantôme : ce qui est publié est vérifié en amont.",
+      text: "EverGreen accompagne acheteurs, locataires et propriétaires avec une sélection de biens et une lecture sérieuse des titres. Pas de stock fantôme : ce qui est publié est vérifié en amont.",
     },
     {
       type: "h2",

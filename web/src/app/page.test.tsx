@@ -5,6 +5,10 @@ vi.mock("@/components/home/home-premier", () => ({
   HomePremier: () => <div data-testid="premier">premier</div>,
 }));
 
+vi.mock("@/components/home/home-stats", () => ({
+  HomeStats: () => <div data-testid="stats">stats</div>,
+}));
+
 vi.mock("next/image", () => ({
   default: (props: { alt: string; src: string }) => (
     // eslint-disable-next-line @next/next/no-img-element
@@ -15,11 +19,11 @@ vi.mock("next/image", () => ({
 import Home from "@/app/page";
 
 describe("Home", () => {
-  it("renders mockup section landmarks", () => {
+  it("renders the home sections", () => {
     render(<Home />);
     expect(
       screen.getByRole("heading", {
-        name: /construisez votre avenir/i,
+        name: /papiers vérifiés/i,
       }),
     ).toBeInTheDocument();
     expect(
@@ -29,5 +33,6 @@ describe("Home", () => {
       screen.getByRole("heading", { name: /prêt à concrétiser/i }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("premier")).toBeInTheDocument();
+    expect(screen.queryByText(/ce que disent nos clients/i)).toBeNull();
   });
 });

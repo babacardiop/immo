@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { listGuidePages } from "@/lib/content/pages";
 import { absoluteUrl } from "@/lib/seo/site";
+import { PHOTOS } from "@/lib/content/photos";
 
 export const metadata: Metadata = {
   title: "Guides immobiliers | EverGreen",
@@ -13,9 +14,9 @@ export const metadata: Metadata = {
 };
 
 const COVER = [
-  "/images/listing-01.jpg",
-  "/images/listing-04.jpg",
-  "/images/listing-05.jpg",
+  PHOTOS.mermozRueVillas.src,
+  PHOTOS.baieMermoz.src,
+  PHOTOS.terrainsKeurMbaye.src,
 ];
 
 export default function GuidesIndexPage() {

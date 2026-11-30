@@ -1,19 +1,17 @@
+import { MIN_PHOTOS_TO_PUBLISH } from "@/lib/listings/paper";
+
 export type HomeStat = { value: string; label: string };
 
 export type HomeFaqItem = { q: string; a: string };
 
-export type HomeTestimonial = {
-  quote: string;
-  name: string;
-  role: string;
-};
-
-export function getHomeStats(): HomeStat[] {
+/**
+ * Facts enforced by the publish gate (see lib/listings/publish-gate.ts).
+ * Never put unsourced marketing numbers here.
+ */
+export function getHomeFacts(): HomeStat[] {
   return [
-    { value: "100%", label: "Clients accompagnés" },
-    { value: "500+", label: "Biens suivis" },
-    { value: "14", label: "Régions couvertes" },
-    { value: "200+", label: "Avis positifs" },
+    { value: "100 %", label: "Des ventes avec le type de titre affiché" },
+    { value: `${MIN_PHOTOS_TO_PUBLISH}+`, label: "Photos minimum par annonce" },
   ];
 }
 
@@ -42,28 +40,6 @@ export function getHomeFaq(): HomeFaqItem[] {
   ];
 }
 
-export function getHomeTestimonials(): HomeTestimonial[] {
-  return [
-    {
-      quote:
-        "Équipe claire et réactive. On a trouvé un bien avec le bon papier, sans pression inutile.",
-      name: "Aïssatou D.",
-      role: "Acquéreuse · Dakar",
-    },
-    {
-      quote:
-        "Depuis l’étranger, le suivi WhatsApp et la lecture du dossier m’ont rassuré avant le transfert.",
-      name: "Ibrahima N.",
-      role: "Diaspora · France",
-    },
-    {
-      quote:
-        "Location trouvée rapidement à Mermoz. Transparence sur les charges et les délais.",
-      name: "Mamadou S.",
-      role: "Locataire",
-    },
-  ];
-}
 
 export function getHomeSectionOrder(): string[] {
   return [
@@ -73,7 +49,6 @@ export function getHomeSectionOrder(): string[] {
     "discover",
     "premier",
     "faq",
-    "testimonials",
     "cta",
   ];
 }

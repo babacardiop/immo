@@ -196,3 +196,25 @@ export async function listFeaturedPublic(limit = 6) {
     take: limit,
   });
 }
+
+/** Live counts for the home page (published only). */
+export async function countPublishedByChannel(): Promise<{
+  sale: number;
+  rent: number;
+}> {
+  const [sale, rent] = await Promise.all([
+    prisma.listing.count({
+      where: {
+        status: "PUBLISHED",
+        transaction: { in: ["SALE", "INSTALLMENT_SALE", "RENT_TO_OWN"] },
+      },
+    }),
+    prisma.listing.count({
+      where: {
+        status: "PUBLISHED",
+        transaction: { in: ["RENT", "SHORT_TERM_RENT"] },
+      },
+    }),
+  ]);
+  return { sale, rent };
+}

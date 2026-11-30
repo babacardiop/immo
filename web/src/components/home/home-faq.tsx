@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { getHomeFaq } from "@/lib/content/home";
 
@@ -41,21 +40,10 @@ export function HomeFaq() {
                   </span>
                 </button>
                 {isOpen ? (
-                  <div className="grid gap-4 border-t border-[var(--color-steel)]/25 px-5 py-4 sm:grid-cols-[1fr_160px] sm:items-start">
+                  <div className="border-t border-[var(--color-steel)]/25 px-5 py-4">
                     <p className="text-sm leading-relaxed text-[var(--color-muted)]">
                       {item.a}
                     </p>
-                    {i === 0 ? (
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                        <Image
-                          src="/images/listing-04.jpg"
-                          alt=""
-                          fill
-                          className="object-cover"
-                          sizes="160px"
-                        />
-                      </div>
-                    ) : null}
                   </div>
                 ) : null}
               </div>

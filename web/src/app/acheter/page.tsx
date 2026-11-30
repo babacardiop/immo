@@ -7,7 +7,7 @@ import { parseCatalogueSearchParams } from "@/lib/listings/parse-filters";
 export const metadata: Metadata = {
   title: "À vendre | EverGreen",
   description:
-    "Catalogue curated de biens à vendre au Sénégal — terrains, maisons, appartements, papiers nommés.",
+    "Sélection de biens à vendre au Sénégal — terrains, maisons, appartements, papiers nommés.",
 };
 
 const TITLE = "À vendre";

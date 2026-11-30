@@ -6,14 +6,15 @@ import { HomeHero } from "@/components/home/home-hero";
 import { HomePremier } from "@/components/home/home-premier";
 import { HomeStats } from "@/components/home/home-stats";
 import { HomeStory } from "@/components/home/home-story";
-import { HomeTestimonials } from "@/components/home/home-testimonials";
 
 export default function Home() {
   return (
     <>
       <HomeHero />
       <HomeStory />
-      <HomeStats />
+      <Suspense fallback={null}>
+        <HomeStats />
+      </Suspense>
       <HomeDiscover />
       <Suspense
         fallback={
@@ -25,7 +26,6 @@ export default function Home() {
         <HomePremier />
       </Suspense>
       <HomeFaq />
-      <HomeTestimonials />
       <HomeCta />
     </>
   );
