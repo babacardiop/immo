@@ -11,7 +11,8 @@ export class CrawlBlockedError extends Error {}
  * requests, identified User-Agent, hard stop on 403 / 429 / anti-bot pages.
  */
 export class PoliteFetcher {
-  private robots: ReturnType<typeof robotsParser> | null = null;
+  /** robots.txt per origin: ads can live on another host than the source (green-acres.com → .fr). */
+  private robots = new Map<string, ReturnType<typeof robotsParser>>();
   private last = 0;
   readonly ua: string;
 
@@ -23,8 +24,8 @@ export class PoliteFetcher {
     this.ua = ua;
   }
 
-  private async wait() {
-    const delaySec = this.robots?.getCrawlDelay(BOT_TOKEN);
+  private async wait(origin: string) {
+    const delaySec = this.robots.get(origin)?.getCrawlDelay(BOT_TOKEN);
     const delay = Math.max(this.minDelayMs, typeof delaySec === "number" ? delaySec * 1000 : 0);
     const jitter = Math.floor(Math.random() * 1500);
     const remaining = this.last + delay + jitter - Date.now();
@@ -46,21 +47,27 @@ export class PoliteFetcher {
     }
   }
 
-  async init() {
-    const robotsUrl = new URL("/robots.txt", this.baseUrl).toString();
-    this.last = Date.now();
-    const res = await this.raw(robotsUrl);
-    this.robots = robotsParser(robotsUrl, res.ok ? await res.text() : "");
+  private async robotsFor(url: string) {
+    const origin = new URL(url, this.baseUrl).origin;
+    let r = this.robots.get(origin);
+    if (!r) {
+      const robotsUrl = `${origin}/robots.txt`;
+      await this.wait(origin);
+      const res = await this.raw(robotsUrl);
+      r = robotsParser(robotsUrl, res.ok ? await res.text() : "");
+      this.robots.set(origin, r);
+    }
+    return { origin, r };
   }
 
   /** Returns page HTML. Throws CrawlBlockedError when we must stop crawling this source. */
   async get(url: string): Promise<string> {
-    if (!this.robots) await this.init();
-    if (this.robots!.isAllowed(url, BOT_TOKEN) === false) {
+    const { origin, r } = await this.robotsFor(url);
+    if (r.isAllowed(url, BOT_TOKEN) === false) {
       throw new CrawlBlockedError(`robots.txt disallows ${url}`);
     }
     for (let attempt = 1; ; attempt++) {
-      await this.wait();
+      await this.wait(origin);
       const res = await this.raw(url);
       const html = await res.text();
       if (res.status === 403 || res.status === 429) throw new CrawlBlockedError(`HTTP ${res.status} on ${url}`);

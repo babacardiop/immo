@@ -55,6 +55,12 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
       stats.details++;
     } catch (e) {
       if (e instanceof CrawlBlockedError) throw e;
+      // 404 / 410 on an ad page = the ad was taken down: record it (and stop backfilling it).
+      if (/^HTTP (404|410) /.test((e as Error).message)) {
+        await prismaLab.listingRaw.update({ where: { id }, data: { removedAt: new Date() } });
+        log(`détail ${url}: annonce retirée`);
+        return;
+      }
       stats.errors++;
       log(`détail ${url}: ${(e as Error).message}`);
     }

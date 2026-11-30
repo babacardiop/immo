@@ -21,10 +21,19 @@ const WEEKDAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi",
 
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+/** Named entities seen in French ad texts (TinyMCE output). &amp; &lt; &gt; &nbsp; are handled separately. */
+const NAMED: Record<string, string> = {
+  eacute: "é", egrave: "è", ecirc: "ê", euml: "ë", agrave: "à", acirc: "â", ccedil: "ç", icirc: "î", iuml: "ï",
+  ocirc: "ô", ucirc: "û", ugrave: "ù", uuml: "ü", Eacute: "É", Egrave: "È", Ecirc: "Ê", Agrave: "À", Ccedil: "Ç",
+  oelig: "œ", OElig: "Œ", laquo: "«", raquo: "»", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", hellip: "…",
+  ndash: "–", mdash: "—", euro: "€", deg: "°", sup2: "²", middot: "·", bull: "•",
+};
+
 export function decodeEntities(s: string) {
   return s
     .replace(/&#0*39;|&apos;/g, "'")
     .replace(/&quot;/g, '"')
+    .replace(/&([a-zA-Z]+);/g, (m, n: string) => NAMED[n] ?? m)
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

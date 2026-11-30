@@ -1,6 +1,6 @@
 import { decodeEntities } from "@/lib/connectors/expat-dakar";
 import { immoPrice, immoType } from "@/lib/connectors/immobilier-sn";
-import type { Connector, ParsedListing } from "@/lib/connectors/types";
+import { htmlToText, type Connector, type ParsedDetail, type ParsedListing } from "@/lib/connectors/types";
 
 /**
  * Immo-Sénégal (immo-senegal.com) — aggregator of synced agency feeds (refs "IMP-…", "M13-…"),
@@ -49,8 +49,34 @@ export function parseImmoSenegalIndex(html: string): ParsedListing[] {
   return out;
 }
 
+/**
+ * Ad page: chips c-options__item--surface|terrain|chambres (first list = this ad, later ones = similar ads),
+ * "N photos", agency badge (bi-buildings), description = accroche + .content.cotinymce. No phone (contact form).
+ */
+export function parseImmoSenegalDetail(html: string): ParsedDetail {
+  const chips = new Map<string, string>();
+  for (const m of html.matchAll(/c-options__item--(\w+) badge">\s*<i[^>]*><\/i>([^<]*)</g)) if (!chips.has(m[1])) chips.set(m[1], m[2].trim());
+  const n = (v?: string) => Number(v?.replace(/[\s ]/g, "").match(/^(\d+)/)?.[1]) || null;
+  const accroche = html.match(/<p class="c-fiche__accroche[^"]*">([\s\S]*?)<\/p>/)?.[1];
+  const body = html.match(/<div class="content cotinymce">([\s\S]*?)<\/div>\s*<\/div>/)?.[1];
+  const description = decodeEntities([accroche, body].map((x) => htmlToText(x ?? "") ?? "").filter(Boolean).join("\n")) || null;
+  const agency = html.match(/bi-buildings[^>]*><\/i>\s*<a[^>]*>([^<]+)<\/a>/)?.[1];
+  return {
+    description,
+    rooms: null,
+    bedrooms: n(chips.get("chambres")),
+    bathrooms: null,
+    surfaceM2: n(chips.get("surface")) ?? n(chips.get("terrain")),
+    photoCount: Number(html.match(/<\/i>(\d+) photos?\s*<\/a>/)?.[1]) || null,
+    locationRaw: null,
+    sellerPhone: null,
+    ...(agency ? { sellerName: decodeEntities(agency).trim() } : {}),
+  };
+}
+
 export const immoSenegal: Connector = {
   slug: "immo-senegal",
   pageUrl: (page) => (page <= 1 ? `${BASE}/immobilier` : `${BASE}/immobilier?page=${page}`),
   parseIndex: (html) => parseImmoSenegalIndex(html),
+  parseDetail: parseImmoSenegalDetail,
 };

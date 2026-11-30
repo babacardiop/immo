@@ -1,6 +1,7 @@
 import { decodeEntities } from "@/lib/connectors/expat-dakar";
 import { immoType } from "@/lib/connectors/immobilier-sn";
-import { surfaceFromText, type Connector, type ParsedListing } from "@/lib/connectors/types";
+import { htmlToText, surfaceFromText, type Connector, type ParsedDetail, type ParsedListing } from "@/lib/connectors/types";
+import { normalizePhone } from "@/lib/privacy/phone";
 
 /**
  * Appart.sn — Dakar-centred rentals portal (claims "1422 annonces"; ~250 live, Nov 2026).
@@ -8,7 +9,8 @@ import { surfaceFromText, type Connector, type ParsedListing } from "@/lib/conne
  * pages are empty. Each page embeds a JSON-LD ItemList: url, name, offers.price (XOF),
  * address.addressLocality ("Ngor • Dakar"). Transaction = segment.
  * ⚠ ToS: generic IP clause — product-owner override 24/11/2026 (internal research only).
- * Index only (prices of rooms / studios may be per night: priceRaw says so only in title).
+ * Ad page: <span>Label</span><strong>value</strong> feature grid, "Mise en ligne le dd/mm/yyyy à hh:mm:ss",
+ * "N photos", .listing-description, seller wa.me / tel: (header number = the site's, not a link).
  */
 const BASE = "https://www.appart.sn";
 export const APPART_PAGES_PER_SEGMENT = 30;
@@ -67,6 +69,32 @@ export function parseAppartIndex(html: string, url = ""): ParsedListing[] {
   return out;
 }
 
+function feature(html: string, label: string): string | null {
+  const m = html.match(new RegExp(`<span>${label}</span><strong>([^<]*)</strong>`, "i"));
+  const v = m ? decodeEntities(m[1]).trim() : "";
+  return v && !/^non renseign/i.test(v) ? v : null;
+}
+const int = (v: string | null) => (v && /^\d+$/.test(v) ? Number(v) : null);
+
+export function parseAppartDetail(html: string): ParsedDetail {
+  const posted = html.match(/Mise en ligne le (\d{2})\/(\d{2})\/(\d{4})(?: à (\d{2}):(\d{2}):(\d{2}))?/);
+  const desc = [...html.matchAll(/<h2 class="listing-section-title">Description<\/h2>\s*<div class="listing-description">([\s\S]*?)<\/div>/g)][0]?.[1];
+  const phone = html.match(/href="https:\/\/wa\.me\/(\d{8,15})\?/)?.[1] ?? html.match(/href="tel:([+\d\s]+)"/)?.[1];
+  const contact = feature(html, "Contact");
+  return {
+    description: htmlToText(desc),
+    rooms: int(feature(html, "Pièces")),
+    bedrooms: int(feature(html, "Chambres")),
+    bathrooms: int(feature(html, "Salles de bain")),
+    surfaceM2: surfaceFromText(feature(html, "Surface")) ?? (Number(feature(html, "Surface")?.match(/^(\d+)/)?.[1]) || null),
+    photoCount: Number(html.match(/fa-camera"><\/i>\s*(\d+) photo/)?.[1]) || null,
+    locationRaw: feature(html, "Localisation"),
+    sellerPhone: normalizePhone(phone?.replace(/\s/g, "")),
+    postedAt: posted ? new Date(Date.UTC(+posted[3], +posted[2] - 1, +posted[1], +(posted[4] ?? 0), +(posted[5] ?? 0), +(posted[6] ?? 0))) : undefined,
+    ...(contact ? { sellerName: contact === "Professionnel" ? "Professionnel" : null } : {}),
+  };
+}
+
 export const appartSn: Connector = {
   slug: "appart-sn",
   pageUrl: (page) => {
@@ -79,4 +107,5 @@ export const appartSn: Connector = {
   parseIndex: (html, _now, url) => parseAppartIndex(html, url),
   // Rent segment then sale segment — empty pages past each end must not stop the crawl. --pages=60.
   continueOnEmpty: true,
+  parseDetail: parseAppartDetail,
 };

@@ -1,6 +1,6 @@
 import { decodeEntities } from "@/lib/connectors/expat-dakar";
 import { immoPrice, immoTransaction, immoType } from "@/lib/connectors/immobilier-sn";
-import { surfaceFromText, type Connector, type ParsedListing } from "@/lib/connectors/types";
+import { htmlToText, surfaceFromText, type Connector, type ParsedDetail, type ParsedListing } from "@/lib/connectors/types";
 
 /**
  * PA Sénégal (pa-senegal.com) — generalist classifieds, real-estate section
@@ -10,7 +10,9 @@ import { surfaceFromText, type Connector, type ParsedListing } from "@/lib/conne
  * robots.txt: allows * except /photos/, /numero_image.php, /phoneNumber.png… →
  * phones are images behind disallowed URLs: we never fetch them.
  * Server-side rate limit "6 hits/min per /24, ban 2h" (robots comments) → 12 s
- * between requests. Index only: cards carry price, title, place, date.
+ * between requests. Cards carry price, title, place, date. Ad page: .sn-specs rows (Ville, Publiée le),
+ * .sn-desc (first sentence is site boilerplate "Logement ou bien situé à … Déposée le …"),
+ * "Annonceur · particulier|professionnel". No phone (image behind a disallowed URL). Removed ads = 410.
  */
 const BASE = "https://www.pa-senegal.com";
 
@@ -54,9 +56,36 @@ export function parsePaIndex(html: string): ParsedListing[] {
   return out;
 }
 
+function spec(html: string, k: string): string | null {
+  const m = html.match(new RegExp(`<span class="k">${k}</span><span class="v"[^>]*>([^<]*)</span>`));
+  return m ? strip(m[1]) || null : null;
+}
+
+export function parsePaDetail(html: string): ParsedDetail {
+  const rawDesc = html.match(/<div class="sn-desc">\s*<h3>Description<\/h3>([\s\S]*?)<\/div>/)?.[1];
+  const description = decodeEntities(htmlToText(rawDesc?.replace(/^\s*Logement ou bien situé[^<]*?Déposée le \d{2}\/\d{2}\/\d{4}\.\s*(<br\s*\/?>\s*)*/, "")) ?? "") || null;
+  const gallery = html.match(/<div class="sn-gallery">([\s\S]*?)<!-- Fiche technique -->/)?.[1] ?? "";
+  const photos = new Set([...gallery.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1])).size;
+  const seller = html.match(/Annonceur · <b>([^<]+)<\/b>/)?.[1]?.trim().toLowerCase();
+  const posted = parsePaDate(spec(html, "Publiée le"));
+  return {
+    description,
+    rooms: null,
+    bedrooms: Number(description?.match(/(\d+)\s*chambres?/i)?.[1]) || null,
+    bathrooms: null,
+    surfaceM2: surfaceFromText(description),
+    photoCount: photos,
+    locationRaw: spec(html, "Ville"),
+    sellerPhone: null,
+    ...(posted ? { postedAt: posted } : {}),
+    ...(seller ? { sellerName: seller === "particulier" ? null : "Professionnel" } : {}),
+  };
+}
+
 export const paSenegal: Connector = {
   slug: "pa-senegal",
   pageUrl: (page) => (page <= 1 ? `${BASE}/immobilier/` : `${BASE}/immobilier/?page=${page}`),
   parseIndex: (html) => parsePaIndex(html),
   minDelayMs: 12_000,
+  parseDetail: parsePaDetail,
 };

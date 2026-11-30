@@ -1,6 +1,7 @@
 import { decodeEntities } from "@/lib/connectors/expat-dakar";
 import { immoPrice, immoType } from "@/lib/connectors/immobilier-sn";
-import type { Connector, ParsedListing } from "@/lib/connectors/types";
+import { parseJsonLdDetail } from "@/lib/connectors/jsonld-sitemap";
+import { htmlToText, type Connector, type ParsedDetail, type ParsedListing } from "@/lib/connectors/types";
 
 /**
  * Immolux (immolux.sn) — Next.js portal, ~173 ads, mostly Petite Côte agencies (Nov 2026).
@@ -60,8 +61,35 @@ export function parseImmoluxIndex(html: string): ParsedListing[] {
   return out;
 }
 
+/**
+ * Ad page: RealEstateListing JSON-LD (price, datePosted, floorSize, bedrooms, offers.seller = agency) +
+ * "Caractéristiques" dt/dd + full description in .immolux-prose (the JSON-LD one is cut).
+ * The tel: link is Immolux's own switchboard; the seller's number sits behind "Afficher le numéro" → no phone.
+ */
+export function parseImmoluxDetail(html: string) {
+  const base = parseJsonLdDetail(html);
+  const dd = (label: string) => {
+    const v = html.match(new RegExp(`</svg>\\s*${label}</dt><dd[^>]*>([^<]*)</dd>`))?.[1]?.trim();
+    return v && v !== "—" ? decodeEntities(v) : null;
+  };
+  const n = (v: string | null) => Number(v?.replace(/[\s  ]/g, "").match(/^(\d+)/)?.[1]) || null;
+  const prose = html.match(/<div class="immolux-prose[^"]*">([\s\S]*?)<\/div>/)?.[1];
+  const d: ParsedDetail & Record<string, unknown> = {
+    ...base,
+    description: prose ? decodeEntities(htmlToText(prose) ?? "") || base.description : base.description,
+    rooms: n(dd("Pièces")) ?? base.rooms,
+    bedrooms: n(dd("Chambres")) ?? base.bedrooms,
+    bathrooms: n(dd("Salles de bain")) ?? base.bathrooms,
+    surfaceM2: n(dd("Surface habitable")) ?? base.surfaceM2 ?? n(dd("Surface terrain")),
+    locationRaw: dd("Localisation")?.replace(/\s*·\s*/g, ", ") ?? base.locationRaw,
+    sellerPhone: null,
+  };
+  return d;
+}
+
 export const immolux: Connector = {
   slug: "immolux-sn",
   pageUrl: (page) => (page <= 1 ? `${BASE}/annonces` : `${BASE}/annonces?page=${page}`),
   parseIndex: (html) => parseImmoluxIndex(html),
+  parseDetail: parseImmoluxDetail,
 };

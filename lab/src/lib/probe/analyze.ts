@@ -19,6 +19,8 @@ export function detectAntiBot(status: number | null, headers: Headers, html: str
   if (headers.get("x-datadome") || /datadome/i.test(html.slice(0, 5000))) return "datadome";
   if (/_incapsula_|incap_ses/i.test(html)) return "incapsula";
   if (/perimeterx|px-captcha/i.test(html)) return "perimeterx";
+  if (/awsWafCookieDomainList|gokuProps|<title>Human Verification<\/title>/i.test(html.slice(0, 5000)) || headers.get("x-amzn-waf-action"))
+    return "aws-waf";
   if (/g-recaptcha|hcaptcha|cf-turnstile/i.test(html) && (status === 403 || status === 429))
     return "captcha";
   return null;
