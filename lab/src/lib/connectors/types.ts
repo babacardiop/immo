@@ -52,6 +52,10 @@ export type Connector = {
   parseIndex(html: string, now?: Date, url?: string): ParsedListing[];
   /** Pages are independent segments (e.g. one per property type): an empty page doesn't end the crawl. */
   continueOnEmpty?: boolean;
+  /** The index never lists every ad (capped pages, sort-order slices…): missing from it proves nothing. */
+  partialIndex?: boolean;
+  /** Ad pages can't be opened (anti-bot on ad pages): takedowns are never checked page by page. */
+  noAdPages?: boolean;
   /** Minimum ms between requests to this site when it asks for more than the default 5 s. */
   minDelayMs?: number;
   /** Optional pure parser for an ad page (fetched only for new / changed ads). */

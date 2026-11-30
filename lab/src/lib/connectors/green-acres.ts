@@ -90,5 +90,7 @@ export const greenAcres: Connector = {
   parseIndex: (html) => parseGreenAcresIndex(html),
   // Each order is its own slice: a slice with nothing new must not end the crawl.
   continueOnEmpty: true,
+  // 8 sort orders × 24 ads ≈ 130 of ~570: absence from the index is not a takedown.
+  partialIndex: true,
   parseDetail: parseGreenAcresDetail,
 };

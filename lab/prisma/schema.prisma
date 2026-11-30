@@ -170,6 +170,12 @@ model ListingRaw {
   firstSeenAt DateTime  @default(now())
   lastSeenAt  DateTime  @default(now())
   removedAt   DateTime?
+  /// Why the ad was archived: HTTP_404 | HTTP_410 | REDIRECTED | SOLD_OUT | PAGE_CHANGED | MISSING_FROM_INDEX.
+  removalReason  String?
+  /// Last time the ad page was opened to check it is still online.
+  lastVerifiedAt DateTime?
+  /// Consecutive complete index crawls the ad was missing from (3 → archived).
+  missedRuns     Int       @default(0)
   postedAt    DateTime?
 
   title        String?
@@ -216,6 +222,7 @@ model ListingRaw {
   @@index([quartierId, transaction])
   @@index([lastSeenAt])
   @@index([sellerPhone])
+  @@index([sourceId, removedAt, lastSeenAt])
 }
 
 /// One row each time an ad is first seen or its content changes (price drops, edits).

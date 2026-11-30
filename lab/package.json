@@ -17,7 +17,8 @@
     "hub:create-reader": "node scripts/create-hub-reader.mjs",
     "postinstall": "prisma generate",
     "crawl": "tsx --env-file=.env scripts/crawl.ts",
-    "crawl:all": "tsx --env-file=.env scripts/crawl-all.ts"
+    "crawl:all": "tsx --env-file=.env scripts/crawl-all.ts",
+    "weekly": "tsx --env-file=.env scripts/weekly.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",

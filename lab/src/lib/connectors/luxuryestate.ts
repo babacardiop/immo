@@ -81,6 +81,9 @@ export const luxuryEstate: Connector = {
     return p === 1 ? `${BASE}/${seg.path}` : `${BASE}/${seg.path}?pag=${p}`;
   },
   parseIndex: (html, _now, url) => parseLuxuryIndex(html, url),
+  // 15 pages per segment cap, and ad pages sit behind AWS WAF (human verification).
+  partialIndex: true,
+  noAdPages: true,
   // Sale segment then rent segment. Crawl with --pages=30.
   continueOnEmpty: true,
 };

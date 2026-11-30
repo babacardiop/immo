@@ -12,12 +12,33 @@ export function contentHash(l: ParsedListing) {
   return createHash("sha256").update(key).digest("hex");
 }
 
+/** Complete index crawls an ad may be missing from before it is archived (it reappears → un-archived). */
+export const MISSED_RUNS_TO_ARCHIVE = 3;
+
+/**
+ * A removed ad often redirects to the home page or its category. A redirect to a page at least as deep
+ * (slug renamed, trailing slash, http→https) keeps the ad alive.
+ */
+export function redirectedAway(requested: string, final: string): boolean {
+  const norm = (u: string) => {
+    const x = new URL(u);
+    return { host: x.hostname.replace(/^www\./, ""), path: decodeURIComponent(x.pathname).replace(/\/+$/, "").toLowerCase() };
+  };
+  const a = norm(requested);
+  const b = norm(final);
+  if (a.host === b.host && a.path === b.path) return false;
+  const depth = (p: string) => p.split("/").filter(Boolean).length;
+  return a.host !== b.host || depth(b.path) < depth(a.path);
+}
+
 export type IngestOptions = {
   maxPages: number;
   /** Max ad pages fetched this run (new / changed ads first, then backfill). 0 = none. */
   maxDetails?: number;
   /** Stop after this many consecutive pages without a single new ad. */
   stopAfterStalePages?: number;
+  /** Max ad pages opened to check that ads missing from this run's index are still online. 0 = none. */
+  maxVerifications?: number;
   triggeredById?: string | null;
   log?: (msg: string) => void;
 };
@@ -29,7 +50,7 @@ function detailData(d: ParsedDetail): Prisma.ListingRawUpdateInput {
     if (v == null || k === "notAnAd" || k === "unavailable") continue;
     data[k === "sellerName" ? "agencyName" : k] = v;
   }
-  if (d.unavailable) data.removedAt = new Date();
+  if (d.unavailable) Object.assign(data, { removedAt: new Date(), removalReason: "SOLD_OUT" });
   return data as Prisma.ListingRawUpdateInput;
 }
 
@@ -50,6 +71,12 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
   let status: "SUCCEEDED" | "PARTIAL" | "FAILED" = "SUCCEEDED";
   let notes = "";
   let stale = 0;
+  /** The index was walked to its real end (empty page, 404, end of the page plan) without failed pages. */
+  let endedNaturally = false;
+  let indexErrors = 0;
+  let consecutiveErrors = 0;
+  const runStart = new Date();
+  const lifecycle = { missed: 0, archived: 0, verified: 0, gone: 0 };
 
   const fetchDetail = async (id: string, url: string) => {
     if (stats.details >= maxDetails) return;
@@ -64,13 +91,69 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
     } catch (e) {
       if (e instanceof CrawlBlockedError) throw e;
       // 404 / 410 on an ad page = the ad was taken down: record it (and stop backfilling it).
-      if (/^HTTP (404|410) /.test((e as Error).message)) {
-        await prismaLab.listingRaw.update({ where: { id }, data: { removedAt: new Date() } });
+      const gone = (e as Error).message.match(/^HTTP (404|410) /)?.[1];
+      if (gone) {
+        await prismaLab.listingRaw.update({ where: { id }, data: { removedAt: new Date(), removalReason: `HTTP_${gone}` } });
         log(`détail ${url}: annonce retirée`);
         return;
       }
       stats.errors++;
       log(`détail ${url}: ${(e as Error).message}`);
+    }
+  };
+
+  /** Ads absent from this run's index: count the miss (complete index only), archive after 3, check their page. */
+  const trackTakedowns = async () => {
+    if (status !== "SUCCEEDED") return;
+    const unseen = { sourceId: source.id, removedAt: null, lastSeenAt: { lt: runStart } };
+    if (endedNaturally && indexErrors === 0 && !connector.partialIndex && stats.fetched > 0) {
+      lifecycle.missed = (await prismaLab.listingRaw.updateMany({ where: unseen, data: { missedRuns: { increment: 1 } } })).count;
+      lifecycle.archived = (
+        await prismaLab.listingRaw.updateMany({
+          where: { ...unseen, missedRuns: { gte: MISSED_RUNS_TO_ARCHIVE } },
+          data: { removedAt: new Date(), removalReason: "MISSING_FROM_INDEX" },
+        })
+      ).count;
+    }
+    const budget = connector.noAdPages ? 0 : (opts.maxVerifications ?? 0);
+    if (!budget) return;
+    const toCheck = await prismaLab.listingRaw.findMany({
+      where: unseen,
+      orderBy: [{ lastVerifiedAt: { sort: "asc", nulls: "first" } }, { lastSeenAt: "asc" }],
+      take: budget,
+      select: { id: true, url: true },
+    });
+    for (const ad of toCheck) {
+      const reason = await checkAd(ad.url);
+      lifecycle.verified++;
+      if (reason) lifecycle.gone++;
+      await prismaLab.listingRaw.update({
+        where: { id: ad.id },
+        data: { lastVerifiedAt: new Date(), ...(reason ? { removedAt: new Date(), removalReason: reason } : {}) },
+      });
+    }
+    log(
+      `suivi : ${lifecycle.missed} absentes de l'index · ${lifecycle.archived} archivées (absentes ${MISSED_RUNS_TO_ARCHIVE} fois) · ${lifecycle.verified} vérifiées dont ${lifecycle.gone} retirées`,
+    );
+  };
+
+  /** Opens an ad page: the takedown reason, or null when the ad is still online (or it can't be told). */
+  const checkAd = async (url: string): Promise<string | null> => {
+    try {
+      const { html, finalUrl } = await fetcher.getPage(url);
+      if (redirectedAway(url, finalUrl)) return "REDIRECTED";
+      if (connector.parseDetail) {
+        const d = connector.parseDetail(html);
+        if (d.notAnAd) return "PAGE_CHANGED";
+        if (d.unavailable) return "SOLD_OUT";
+      }
+      return null;
+    } catch (e) {
+      if (e instanceof CrawlBlockedError) throw e;
+      const gone = (e as Error).message.match(/^HTTP (404|410) /)?.[1];
+      if (gone) return `HTTP_${gone}`;
+      log(`vérif ${url}: ${(e as Error).message}`);
+      return null;
     }
   };
 
@@ -81,6 +164,7 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
       // A connector with a finite page plan returns the same URL past its last page.
       if (seenPages.has(url)) {
         notes ||= `${page - 1} pages — fin du plan`;
+        endedNaturally = true;
         break;
       }
       seenPages.add(url);
@@ -88,6 +172,7 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
       try {
         listings = connector.parseIndex(await fetcher.get(url), new Date(), url);
         stats.fetched++;
+        consecutiveErrors = 0;
       } catch (e) {
         if (e instanceof CrawlBlockedError) throw e;
         // 404 = page past the end; 400 = WordPress REST "rest_post_invalid_page_number".
@@ -97,10 +182,18 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
             continue;
           }
           notes = `page ${page} introuvable (404) — fin des résultats`;
+          endedNaturally = true;
           break;
         }
         stats.errors++;
+        indexErrors++;
         log(`page ${page}: ${(e as Error).message}`);
+        // Site down / timing out: don't hammer it page after page — retry next run.
+        if (++consecutiveErrors >= 5) {
+          status = "PARTIAL";
+          notes = `${consecutiveErrors} pages d'index en échec d'affilée — site injoignable, arrêt`;
+          break;
+        }
         continue;
       }
       if (listings.length === 0) {
@@ -109,6 +202,7 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
           continue;
         }
         notes = `page ${page} vide — fin des résultats`;
+        endedNaturally = true;
         break;
       }
 
@@ -157,7 +251,7 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
           const nonNull = Object.fromEntries(Object.entries(fields).filter(([, v]) => v != null));
           await prismaLab.listingRaw.update({
             where: { id: prev.id },
-            data: { ...nonNull, ...inline, lastSeenAt: now, removedAt: null, lastRunId: run.id, observations: observation },
+            data: { ...nonNull, ...inline, lastSeenAt: now, removedAt: null, removalReason: null, missedRuns: 0, lastRunId: run.id, observations: observation },
           });
           if (!inline) needDetail.push({ id: prev.id, url: l.url });
           stats.updated++;
@@ -167,6 +261,8 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
             data: {
               lastSeenAt: now,
               removedAt: null,
+              removalReason: null,
+              missedRuns: 0,
               lastRunId: run.id,
               ...(l.sellerPhone ? { sellerPhone: l.sellerPhone } : {}),
               ...(inline && !prev.detailFetchedAt ? inline : {}),
@@ -199,6 +295,8 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
       for (const b of backlog) await fetchDetail(b.id, b.url);
       if (backlog.length) log(`rattrapage détails : ${backlog.length}`);
     }
+
+    await trackTakedowns();
   } catch (e) {
     status = e instanceof CrawlBlockedError ? "PARTIAL" : "FAILED";
     notes = (e as Error).message;
@@ -217,11 +315,19 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
       inserted: stats.inserted,
       updated: stats.updated,
       errors: stats.errors,
-      notes: [notes, `index: ${stats.fetched}`, `détails: ${stats.details}`, `inchangées: ${stats.unchanged}`].filter(Boolean).join(" · "),
+      notes: [
+        notes,
+        `index: ${stats.fetched}`,
+        `détails: ${stats.details}`,
+        `inchangées: ${stats.unchanged}`,
+        lifecycle.verified || lifecycle.missed ? `absentes: ${lifecycle.missed} · archivées: ${lifecycle.archived + lifecycle.gone}` : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
     },
   });
   if (status !== "FAILED" && source.status === "APPROVED") {
     await prismaLab.source.update({ where: { id: source.id }, data: { status: "ACTIVE", enabled: true } });
   }
-  return { runId: run.id, status, ...stats, notes };
+  return { runId: run.id, status, ...stats, notes, indexComplete: endedNaturally && indexErrors === 0 && !connector.partialIndex, ...lifecycle };
 }

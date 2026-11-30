@@ -62,6 +62,11 @@ export class PoliteFetcher {
 
   /** Returns page HTML. Throws CrawlBlockedError when we must stop crawling this source. */
   async get(url: string): Promise<string> {
+    return (await this.getPage(url)).html;
+  }
+
+  /** Like get(), plus the URL the server finally answered from (after redirects). */
+  async getPage(url: string): Promise<{ html: string; finalUrl: string }> {
     const { origin, r } = await this.robotsFor(url);
     if (r.isAllowed(url, BOT_TOKEN) === false) {
       throw new CrawlBlockedError(`robots.txt disallows ${url}`);
@@ -78,7 +83,7 @@ export class PoliteFetcher {
         continue;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status} on ${url}`);
-      return html;
+      return { html, finalUrl: res.url || url };
     }
   }
 }
