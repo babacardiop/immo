@@ -20,6 +20,8 @@ export type ParsedListing = {
   /** WGS84 coordinates when the source exposes them. */
   lat?: number | null;
   lng?: number | null;
+  /** Ad-page fields already present in the index (REST APIs): stored as-is, no ad-page fetch. */
+  detail?: ParsedDetail;
 };
 
 /** Extra fields only available on an ad's own page. Null = not found. */
@@ -35,6 +37,10 @@ export type ParsedDetail = {
   /** Optional — only when the ad page shows them. */
   postedAt?: Date | null;
   sellerName?: string | null;
+  /** The ad page says the property is already let / sold (schema.org availability SoldOut…): kept, flagged removed. */
+  unavailable?: boolean;
+  /** The URL turned out not to be an ad (sitemap noise): the row is deleted. Only connectors that opt in set it. */
+  notAnAd?: boolean;
 };
 
 export type Connector = {

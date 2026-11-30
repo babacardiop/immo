@@ -87,6 +87,12 @@ export const SEED_SOURCES: SeedSource[] = [
   { slug: "hybride-immo", name: "Hybride Immo", baseUrl: "https://hybrideimmo.com", kind: "AGENCY", priority: 3 },
   { slug: "ziama-dakar", name: "Ziama-Dakar", baseUrl: "https://www.ziama-dakar.com", kind: "AGENCY", priority: 3 },
   { slug: "senhubimmo", name: "SenHub Immo", baseUrl: "https://senhubimmo.com", kind: "PORTAL", priority: 3 },
+  // Round 6 (30/11/2026)
+  { slug: "sim-immo", name: "SIM Immo", baseUrl: "https://sim-immo.com", kind: "PORTAL", priority: 3, notes: "WP RealHomes, 249 biens (REST). CGU : opposition explicite à la fouille de textes et de données + extraction interdite → non crawlé sans décision produit." },
+  { slug: "annoncetoit", name: "Annonce Toit", baseUrl: "https://annoncetoit.com", listingUrl: "https://annoncetoit.com/annonces/", kind: "CLASSIFIEDS", priority: 3, notes: "WP HivePress, ~110 annonces vente ; prix souvent fantaisistes." },
+  { slug: "locadakar", name: "Locadakar Immobilier", baseUrl: "https://locadakar.com", kind: "AGENCY", priority: 3, notes: "~15 biens ; mentions légales : reproduction/exploitation interdite sans autorisation écrite." },
+  { slug: "lefebvre-immo-dakar", name: "Agence Lefebvre Immobilier DKR", baseUrl: "https://www.agencelefebvreimmobilierdakar.com", kind: "AGENCY", priority: 3, notes: "HTTP 403 à notre robot (30/11/2026)." },
+  { slug: "rim-senegal", name: "RIM Sénégal", baseUrl: "https://www.rimsenegal.com", kind: "AGENCY", priority: 3, notes: "Agence depuis 1956, à explorer." },
   // Out of scope by decision
   { slug: "facebook", name: "Facebook (groupes / Marketplace)", baseUrl: "https://www.facebook.com", kind: "SOCIAL", priority: 3, status: "EXCLUDED", notes: "Exclu : CGU + bannissement quasi immédiat. Décision nov. 2026." },
 ];

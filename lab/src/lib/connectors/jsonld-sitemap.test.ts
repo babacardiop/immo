@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guessTransaction, oroSira, parseJsonLdDetail, parseSitemapAds } from "@/lib/connectors/jsonld-sitemap";
+import { guessTransaction, monAgentImmo, oroSira, parseJsonLdDetail, parseSitemapAds } from "@/lib/connectors/jsonld-sitemap";
 
 const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 const page =
@@ -42,6 +42,40 @@ describe("jsonld-sitemap", () => {
       sellerName: "Tterres",
       postedAt: new Date("2026-11-18T00:00:00Z"),
     });
+  });
+  it("reads contentLocation (Diaspora.immo) and the description's surface", () => {
+    const html = ld({
+      "@type": "RealEstateListing",
+      name: "Terrain sis dans 1 zone résidentielle à keur Massar",
+      description: "Terrain de 15 m sur 15 m soit 225 m2 situé en angle",
+      offers: { price: 32000000, priceCurrency: "XOF" },
+      contentLocation: { name: "Unité 12 Keur Massar, Dakar", address: { addressLocality: "Dakar" } },
+    });
+    expect(parseJsonLdDetail(html)).toMatchObject({ city: "Dakar", locationRaw: "Unité 12 Keur Massar, Dakar", surfaceM2: 225, transaction: "SALE" });
+  });
+  it("reads the property under `about`, flags SoldOut, drops non-ad sitemap pages (Mon Agent Immo)", () => {
+    const html = ld({
+      "@type": "RealEstateListing",
+      name: "Villa à louer à Hann marinas Dakar",
+      datePosted: "2019-09-04",
+      about: {
+        "@type": "Accommodation",
+        additionalType: "À louer",
+        numberOfBedrooms: 4,
+        numberOfBathroomsTotal: 4,
+        geo: { latitude: 14.70649, longitude: -17.43107 },
+        address: { addressLocality: "Hann Marinas", addressRegion: "Dakar" },
+        offers: { price: 450000, priceCurrency: "XOF", availability: "https://schema.org/SoldOut" },
+      },
+    });
+    expect(monAgentImmo.parseDetail!(html)).toMatchObject({ transaction: "RENT", priceXof: 450_000n, bedrooms: 4, bathrooms: 4, lat: 14.70649, city: "Hann Marinas", unavailable: true });
+    expect(monAgentImmo.parseDetail!(ld({ "@type": "BreadcrumbList" })).notAnAd).toBe(true);
+    // Only connectors that opt in drop pages: OroSira keeps the row.
+    expect(oroSira.parseDetail!(ld({ "@type": "BreadcrumbList" })).notAnAd).toBeUndefined();
+    const xml = ["villa-a-louer-a-hann-marinas-dakar", "2-maison", "maison-a-louer-a-dakar-au-senegal", "faire-gerer-2"].map((s) => `<loc>https://monagentimmo.net/${s}</loc>`).join("");
+    expect(monAgentImmo.parseIndex(xml).map((l) => l.externalId)).toEqual(["villa-a-louer-a-hann-marinas-dakar"]);
+    // Past the last sitemap the URL repeats → ingest ends the crawl.
+    expect([1, 2, 3].map((p) => monAgentImmo.pageUrl(p).match(/4seo\.(\d)\.xml$/)?.[1])).toEqual(["1", "2", "2"]);
   });
   it("guesses transaction", () => {
     expect(guessTransaction("Appartement F3 à louer")).toBe("RENT");

@@ -25,7 +25,11 @@ export type IngestOptions = {
 /** Detail values win over index values, but never erase them with null. */
 function detailData(d: ParsedDetail): Prisma.ListingRawUpdateInput {
   const data: Record<string, unknown> = { detailFetchedAt: new Date() };
-  for (const [k, v] of Object.entries(d)) if (v != null) data[k === "sellerName" ? "agencyName" : k] = v;
+  for (const [k, v] of Object.entries(d)) {
+    if (v == null || k === "notAnAd" || k === "unavailable") continue;
+    data[k === "sellerName" ? "agencyName" : k] = v;
+  }
+  if (d.unavailable) data.removedAt = new Date();
   return data as Prisma.ListingRawUpdateInput;
 }
 
@@ -51,6 +55,10 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
     if (stats.details >= maxDetails) return;
     try {
       const d = connector.parseDetail!(await fetcher.get(url));
+      if (d.notAnAd) {
+        await prismaLab.listingRaw.delete({ where: { id } });
+        return;
+      }
       await prismaLab.listingRaw.update({ where: { id }, data: detailData(d) });
       stats.details++;
     } catch (e) {
@@ -67,8 +75,15 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
   };
 
   try {
+    const seenPages = new Set<string>();
     for (let page = 1; page <= opts.maxPages; page++) {
       const url = connector.pageUrl(page);
+      // A connector with a finite page plan returns the same URL past its last page.
+      if (seenPages.has(url)) {
+        notes ||= `${page - 1} pages — fin du plan`;
+        break;
+      }
+      seenPages.add(url);
       let listings: ParsedListing[];
       try {
         listings = connector.parseIndex(await fetcher.get(url), new Date(), url);
@@ -109,6 +124,7 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
       for (const l of listings) {
         const hash = contentHash(l);
         const prev = byId.get(l.externalId);
+        const inline: object | null = l.detail ? detailData(l.detail) : null;
         const fields = {
           url: l.url,
           title: l.title,
@@ -129,11 +145,11 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
 
         if (!prev) {
           const created = await prismaLab.listingRaw.create({
-            data: { ...fields, sourceId: source.id, externalId: l.externalId, postedAt: l.postedAt, lastRunId: run.id, observations: observation },
+            data: { ...fields, ...(inline as object), sourceId: source.id, externalId: l.externalId, postedAt: l.postedAt, lastRunId: run.id, observations: observation },
             select: { id: true },
           });
-          byId.set(l.externalId, { id: created.id, externalId: l.externalId, contentHash: hash, detailFetchedAt: null });
-          needDetail.push({ id: created.id, url: l.url });
+          byId.set(l.externalId, { id: created.id, externalId: l.externalId, contentHash: hash, detailFetchedAt: inline ? new Date() : null });
+          if (!inline) needDetail.push({ id: created.id, url: l.url });
           stats.inserted++;
           newOnPage++;
         } else if (prev.contentHash !== hash) {
@@ -141,16 +157,22 @@ export async function runIngest(connector: Connector, opts: IngestOptions) {
           const nonNull = Object.fromEntries(Object.entries(fields).filter(([, v]) => v != null));
           await prismaLab.listingRaw.update({
             where: { id: prev.id },
-            data: { ...nonNull, lastSeenAt: now, removedAt: null, lastRunId: run.id, observations: observation },
+            data: { ...nonNull, ...inline, lastSeenAt: now, removedAt: null, lastRunId: run.id, observations: observation },
           });
-          needDetail.push({ id: prev.id, url: l.url });
+          if (!inline) needDetail.push({ id: prev.id, url: l.url });
           stats.updated++;
         } else {
           await prismaLab.listingRaw.update({
             where: { id: prev.id },
-            data: { lastSeenAt: now, removedAt: null, lastRunId: run.id, ...(l.sellerPhone ? { sellerPhone: l.sellerPhone } : {}) },
+            data: {
+              lastSeenAt: now,
+              removedAt: null,
+              lastRunId: run.id,
+              ...(l.sellerPhone ? { sellerPhone: l.sellerPhone } : {}),
+              ...(inline && !prev.detailFetchedAt ? inline : {}),
+            },
           });
-          if (!prev.detailFetchedAt) needDetail.push({ id: prev.id, url: l.url });
+          if (!prev.detailFetchedAt && !inline) needDetail.push({ id: prev.id, url: l.url });
           stats.unchanged++;
         }
       }
