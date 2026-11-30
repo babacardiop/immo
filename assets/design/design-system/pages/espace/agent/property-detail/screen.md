@@ -2,7 +2,7 @@
 
 **Sprint :** `S09-property-listing-cycles`  
 **Route :** `/espace/agent/biens/[propertyId]`  
-**Frame :** [`layout.jpg`](./layout.jpg) *(à générer / alias)*
+**Frame :** `layout.jpg` (maquette retirée) *(à générer / alias)*
 
 ## Composition
 

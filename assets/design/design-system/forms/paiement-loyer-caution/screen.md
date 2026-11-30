@@ -2,7 +2,7 @@
 
 **Sprint :** `S12-paiements-plateforme`  
 **Prérequis :** assignment `tenant` + échéance ouverte (loyer ou caution)  
-**Frame :** [`layout.jpg`](./layout.jpg)
+**Frame :** `layout.jpg` (maquette retirée)
 
 ## Composition
 

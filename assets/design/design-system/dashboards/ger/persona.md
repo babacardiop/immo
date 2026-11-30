@@ -5,12 +5,12 @@
 
 ## Dashboard
 
-![Dashboard](./dashboard.jpg)
+> Maquette IA retirée (nov. 2026). Composants et règles : [EverGreen Design System](https://claude.ai/artifact/Vx21FF3naDs6vrBM71TrWk). Écran à redessiner en artboard Claude Design.
 
 **Widgets :** pipeline CA soft · conversion · délai closing · mandats actifs · funnel · commissions mois · régions soft.
 
 ## Reports ✅
 
-![Report](./report-direction.jpg)
+> Maquette IA retirée (nov. 2026). Composants et règles : [EverGreen Design System](https://claude.ai/artifact/Vx21FF3naDs6vrBM71TrWk). Écran à redessiner en artboard Claude Design.
 
 **Contenu :** CA par type de transaction · commissions agents · export Excel/PDF · trimestres.

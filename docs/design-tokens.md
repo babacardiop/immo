@@ -1,46 +1,28 @@
-# EverGreen — Design Tokens
+# EverGreen — Design tokens
 
-Source: [Real Estate Website Template (Dribbble)](https://dribbble.com/shots/25548322-Real-Estate-Website-Template)  
-Designer: Sajibur Rahman / Oripio
+> **Direction A** (nov. 2026). Remplace l'ancienne palette reprise d'un template Dribbble.
 
-## Color palette
+- **Source de vérité :** [EverGreen Design System](https://claude.ai/artifact/Vx21FF3naDs6vrBM71TrWk) (Claude Design).
+- **Fichier :** `web/scripts/design/tokens.json` (copie des tokens de l'artifact).
+- **Génération :** `python web/scripts/design/gen-globals-css.py web/scripts/design/tokens.json web/src/app/globals.css`.
+- **Règles d'usage :** [`assets/design/design-system/design-system.md`](../assets/design/design-system/design-system.md).
 
-| Token | Hex | Role |
+## Couleurs (thème clair)
+
+| Token | Hex | Rôle |
 | --- | --- | --- |
-| `bg` | `#F2F2F2` | Page background |
-| `ink` | `#0F0F09` | Primary text, dark buttons |
-| `sage` | `#C4CEB8` | Accent / Sign Up CTA |
-| `muted` | `#585E5F` | Secondary text |
-| `olive` | `#453F22` | Deep earth accent |
-| `steel` | `#9EA9B2` | Borders, icons, chips |
-| `bronze` | `#8D7658` | Warm secondary accent |
+| `bg` | `#F6F8F6` | Fond de page |
+| `surface` | `#FFFFFF` | Cartes, header, feuilles |
+| `surface-sunken` | `#EEF2EF` | Champs, bandes alternées |
+| `ink` | `#10201A` | Texte |
+| `ink-muted` | `#4B5C54` | Texte secondaire |
+| `brand` | `#1F5E3B` | Action principale, liens, focus, titre foncier |
+| `paper-bail` | `#2B5A82` | Pastille Bail |
+| `paper-delib` | `#A8401F` | Pastille Délibération (latérite) |
+| `whatsapp` | `#25D366` | Boutons WhatsApp uniquement (texte `on-whatsapp`) |
 
-## CSS variables
+Thèmes `dark` et `green` : mêmes noms, valeurs ajustées ; chaque paire texte/fond vérifiée ≥ 4.5:1.
 
-```css
-:root {
-  --color-bg: #f2f2f2;
-  --color-ink: #0f0f09;
-  --color-sage: #c4ceb8;
-  --color-muted: #585e5f;
-  --color-olive: #453f22;
-  --color-steel: #9ea9b2;
-  --color-bronze: #8d7658;
-}
-```
+## Typographie
 
-## Brand
-
-- Name: **EverGreen**
-- Nav: Home, About Us, Property List, Contact Us
-- Primary CTA: Sign Up (sage)
-
-## Local design boards
-
-Saved under `assets/design/`:
-
-1. `01-evergreen-layout-board.png` — component moodboard (3200×2400)
-2. `02-evergreen-layout-board.png` — component moodboard (3200×2400)
-3. `03-evergreen-layout-board.png` — full landing page (1600×6894)
-
-Cropped section images: `assets/images/` — see `docs/assets.md`.
+Schibsted Grotesk (titres, prix) + Source Sans 3 (texte), via `next/font/google`.

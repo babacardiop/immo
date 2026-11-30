@@ -2,7 +2,7 @@
 
 **Sprint :** `S12-paiements-plateforme`  
 **Route :** `/espace/agent/paiements`  
-**Frame :** [`layout.jpg`](./layout.jpg)  
+**Frame :** `layout.jpg` (maquette retirée)  
 **ACL :** visible **uniquement** si `payments.ledger.read` — sinon nav absente + 403
 
 ## Composition

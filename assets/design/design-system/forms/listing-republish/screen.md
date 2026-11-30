@@ -2,7 +2,7 @@
 
 **Sprint :** `S09-property-listing-cycles`  
 **Prérequis :** Property existant · mandat actif  
-**Frame :** [`layout.jpg`](./layout.jpg) *(à générer / alias)*
+**Frame :** `layout.jpg` (maquette retirée) *(à générer / alias)*
 
 ## Composition
 

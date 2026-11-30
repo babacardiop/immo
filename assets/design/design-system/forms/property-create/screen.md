@@ -1,7 +1,7 @@
 # Form — Créer un bien (Property)
 
 **Sprint :** `S09-property-listing-cycles`  
-**Frame :** [`layout.jpg`](./layout.jpg) *(à générer / alias)*
+**Frame :** `layout.jpg` (maquette retirée) *(à générer / alias)*
 
 ## Composition
 

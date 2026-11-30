@@ -2,7 +2,7 @@
 
 **Sprint :** `S12-paiements-plateforme`  
 **Route :** `/espace/client/paiements/[id]`  
-**Frame :** [`layout.jpg`](./layout.jpg)
+**Frame :** `layout.jpg` (maquette retirée)
 
 ## Composition
 

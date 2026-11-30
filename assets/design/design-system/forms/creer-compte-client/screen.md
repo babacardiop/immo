@@ -2,7 +2,7 @@
 
 **Sprint :** `S08-candidatures-location`  
 **Route :** `/espace/agent/clients/nouveau` · CTA depuis lead detail  
-**Frame :** [`layout.jpg`](./layout.jpg)
+**Frame :** `layout.jpg` (maquette retirée)
 
 ## Composition
 

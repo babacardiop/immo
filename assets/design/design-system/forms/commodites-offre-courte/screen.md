@@ -1,7 +1,7 @@
 # Form — Offre incluse courte durée (Listing)
 
 **Sprint :** `S09-property-listing-cycles`  
-**Frame :** [`layout.jpg`](./layout.jpg) *(à générer / alias)*
+**Frame :** `layout.jpg` (maquette retirée) *(à générer / alias)*
 
 ## Composition
 

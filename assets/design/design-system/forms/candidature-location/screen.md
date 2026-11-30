@@ -2,7 +2,7 @@
 
 **Sprint :** `S08-candidatures-location`  
 **Prérequis :** `PropertyAssignment(role=candidate)` active  
-**Frame :** [`layout.jpg`](./layout.jpg)
+**Frame :** `layout.jpg` (maquette retirée)
 
 ## Composition
 

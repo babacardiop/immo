@@ -19,13 +19,13 @@ Règles :
 
 Trois thèmes site (`data-theme` sur `<html>`) :
 
-| Theme | `data-theme` | Fond | Texte | Accent |
+| Theme | `data-theme` | `bg` | `ink` | `brand` |
 | --- | --- | --- | --- | --- |
-| **Clair (white)** | `light` (défaut) | `#F2F2F2` | `#0F0F09` | sage `#C4CEB8` + verts logo |
-| **Sombre** | `dark` | `#0F0F09` | `#F2F2F2` | sage + leaf green |
-| **Vert** | `green` | `#1B3A2A` | `#F5F7F2` | `#A8C49A` / leaf `#3D8B4F` |
+| **Clair** | `light` (défaut) | `#F6F8F6` | `#10201A` | `#1F5E3B` |
+| **Sombre** | `dark` | `#0E1512` | `#E8EFEA` | `#6FC08F` |
+| **Vert** | `green` | `#0F2A1E` | `#F2F6F1` | `#8FD3A6` |
 
-Voir `themes-palette-board.jpg`.
+Palette complète et règles : [EverGreen Design System](https://claude.ai/artifact/Vx21FF3naDs6vrBM71TrWk) · [`../design-system.md`](../design-system.md).
 
-Tokens runtime → `web/src/app/globals.css`.  
+Tokens runtime → `web/src/app/globals.css` (généré, voir `docs/design-tokens.md`).  
 Toggle UI → header. Préférence `localStorage` key `eg-theme`.

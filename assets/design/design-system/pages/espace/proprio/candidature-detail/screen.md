@@ -2,7 +2,7 @@
 
 **Sprint :** `S08-candidatures-location`  
 **Route :** `/espace/proprio/candidatures/[id]`  
-**Frame :** [`layout.jpg`](./layout.jpg)
+**Frame :** `layout.jpg` (maquette retirée)
 
 ## Composition
 

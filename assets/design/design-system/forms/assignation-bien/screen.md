@@ -1,7 +1,7 @@
 # Form — Assignation bien ↔ utilisateur
 
 **Sprint :** `S08-candidatures-location`  
-**Frame :** [`layout.jpg`](./layout.jpg)
+**Frame :** `layout.jpg` (maquette retirée)
 
 ## Composition
 

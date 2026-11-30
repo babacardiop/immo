@@ -2,7 +2,7 @@
 
 **Sprint :** `S08-candidatures-location`  
 **Route :** `/espace/proprio/biens/[id]/exigences` · agent listing location  
-**Frame :** [`layout.jpg`](./layout.jpg)
+**Frame :** `layout.jpg` (maquette retirée)
 
 ## Composition
 
