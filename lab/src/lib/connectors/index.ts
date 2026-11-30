@@ -19,6 +19,7 @@ import { logerDakar } from "@/lib/connectors/loger-dakar";
 import { luxuryEstate } from "@/lib/connectors/luxuryestate";
 import { logerSenegal } from "@/lib/connectors/logersenegal";
 import { paSenegal } from "@/lib/connectors/pa-senegal";
+import { rimSenegal } from "@/lib/connectors/rim-senegal";
 import { senemarket } from "@/lib/connectors/senemarket";
 import { seneweb } from "@/lib/connectors/seneweb";
 import { altis, immobilierAuSenegal } from "@/lib/connectors/wp-themes";
@@ -64,4 +65,5 @@ export const CONNECTORS: Connector[] = [
   altis,
   diasporaImmo,
   monAgentImmo,
+  rimSenegal,
 ];
